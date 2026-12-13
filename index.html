@@ -50,7 +50,7 @@
   <!-- Giriş: sayfa karanlıkta açılır; bir ateş böceği başlığın üstünden geçerek ışık yakar (js/site.js). -->
   <section class="hero" aria-labelledby="baslik">
     <div class="hero-night" aria-hidden="true">
-      <div class="hero-grid" data-light>
+      <div class="spot spot-grid"><div class="spot-in hero-grid">
         <i class="orb" style="--x:12%;--y:24%"></i>
         <i class="orb" style="--x:44%;--y:10%"></i>
         <i class="orb" style="--x:74%;--y:20%"></i>
@@ -58,15 +58,18 @@
         <i class="orb" style="--x:90%;--y:76%"></i>
         <i class="orb" style="--x:58%;--y:62%"></i>
         <i class="orb" style="--x:6%;--y:58%"></i>
-      </div>
+      </div></div>
     </div>
+
+    <div class="firefly-glow" aria-hidden="true"><div class="firefly-light"></div></div>
+    <div class="hero-fade" aria-hidden="true"></div>
 
     <div class="wrap hero-inner">
       <div class="hero-copy">
         <p class="eyebrow">lehtestudios'un oyunu</p>
         <h1 id="baslik" class="title">
           <span class="title-base">All in <span class="nb">Together</span></span>
-          <span class="title-lit" data-light aria-hidden="true">All in <span class="nb">Together</span></span>
+          <span class="spot spot-title" aria-hidden="true"><span class="spot-in title-lit">All in <span class="nb">Together</span></span></span>
         </h1>
         <p class="hero-lead">Beş oyun tek uygulamada: Hedef 2048, Kaçış?, Tempo Küp, Sırala Dur ve Karanlıkta Süzül. Hesap açmadan, tarayıcında hemen oynayabilirsin.</p>
         <div class="actions">
@@ -79,12 +82,11 @@
       </div>
       <div class="phone hero-phone">
         <img src="/img/ana-ekran.webp" width="540" height="1169" fetchpriority="high" alt="All in Together ana ekranı: oyun ikonu, kaydırılabilen oyun listesi, Market ve Ayarlar düğmeleri.">
-        <div class="phone-shade" data-light aria-hidden="true"></div>
+        <div class="phone-shade" aria-hidden="true"><div class="shade-hole"></div></div>
       </div>
     </div>
 
     <div class="firefly" aria-hidden="true">
-      <div class="firefly-light"></div>
       <i class="trail"></i><i class="trail"></i><i class="trail"></i><i class="trail"></i><i class="trail"></i><i class="trail"></i>
       <i class="fly"></i>
     </div>

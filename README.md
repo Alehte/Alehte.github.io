@@ -1,7 +1,7 @@
 # lehtestudios — tanıtım sitesi
 
 lehtestudios ve **All in Together** oyunu için tek sayfalık tanıtım sitesi.
-Düz HTML ve CSS, üstüne küçük bir JavaScript dosyası (`js/site.js`, ~7 KB). Derleme adımı, framework ve paket yöneticisi yok.
+Düz HTML ve CSS, üstüne küçük bir JavaScript dosyası (`js/site.js`, ~9 KB). Derleme adımı, framework ve paket yöneticisi yok.
 Sayfa JavaScript olmadan da eksiksiz okunur; betik yalnızca ışık efektlerini çalıştırır.
 Çerez, analitik, takip aracı, reklam kodu ve harici yazı tipi yok.
 

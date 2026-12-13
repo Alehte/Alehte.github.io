@@ -135,8 +135,7 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* ---------- giriş: karanlık ve ateş böceği ---------- */
 .hero {
-  /* JS bu üç değeri her karede günceller; JS yoksa ışık görünmez, sayfa düz okunur */
-  --lr: clamp(150px, 22vw, 300px);
+  /* --R (ışık yarıçapı) ve ölçüler JS'ten gelir; JS yoksa ışık görünmez, sayfa düz okunur */
   position: relative; isolation: isolate; overflow: hidden;
   min-height: 100vh; min-height: 100svh;
   display: grid; align-items: center;
@@ -152,11 +151,19 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .hero-night::before { opacity: .045; animation: dawn-grid 3.6s ease-in .4s both; }
 @keyframes dawn-grid { from { opacity: 0; } }
-.hero-grid {
-  opacity: .5;
-  -webkit-mask-image: radial-gradient(circle var(--lr) at var(--lx, -999px) var(--ly, -999px), #000 0, rgba(0,0,0,.4) 45%, transparent 100%);
-          mask-image: radial-gradient(circle var(--lr) at var(--lx, -999px) var(--ly, -999px), #000 0, rgba(0,0,0,.4) 45%, transparent 100%);
+/* Işık "spot"ları: ateş böceğiyle birlikte kayan yuvarlak pencereler.
+   Pencere bir yöne, içi ters yöne kayar; böylece içerik yerinde durur, yalnızca görünen kısmı değişir.
+   Her karede sadece transform değişir: yeniden boyama yok, tarayıcı bunu ekran kartında yapar. */
+.spot {
+  position: absolute; left: 0; top: 0; overflow: hidden; border-radius: 50%;
+  width: calc(var(--R, 220px) * 2); height: calc(var(--R, 220px) * 2);
+  transform: translate3d(-9999px, 0, 0); will-change: transform; pointer-events: none;
+  -webkit-mask-image: radial-gradient(closest-side, #000 0, rgba(0,0,0,.4) 45%, transparent 100%);
+          mask-image: radial-gradient(closest-side, #000 0, rgba(0,0,0,.4) 45%, transparent 100%);
 }
+.spot-in { position: absolute; left: 0; top: 0; will-change: transform; }
+html:not(.js) .spot { display: none; }
+.hero-grid { width: var(--hw, 100vw); height: var(--hh, 100vh); opacity: .5; }
 /* oyundaki toplanacak ışıklar: karanlıkta saklı, ateş böceği yaklaşınca görünür */
 .orb {
   position: absolute; left: var(--x); top: var(--y);
@@ -181,13 +188,17 @@ a:hover { text-decoration-thickness: 2px; }
    Saf CSS; betik yüklenmese de 4 saniyede okunur hale gelir. */
 .js .title-base { color: var(--dim); animation: dawn-title 3.6s ease-in .4s both; }
 @keyframes dawn-title { from { color: #121929; } }
-.title .title-lit { display: none; }
-.js .title-lit {
-  display: block; position: absolute; inset: 0; pointer-events: none;
+.title > .spot-title {
+  display: block; padding: 0; margin: 0;
+  width: calc(var(--R, 220px) * 2.1); height: calc(var(--R, 220px) * 2.1);
+  -webkit-mask-image: radial-gradient(closest-side, #000 0, rgba(0,0,0,.85) 35%, transparent 100%);
+          mask-image: radial-gradient(closest-side, #000 0, rgba(0,0,0,.85) 35%, transparent 100%);
+}
+.title-lit {
+  display: block; width: var(--tw, 100%);
+  top: 0; padding: .06em 0 .16em;
   color: var(--light-hot);
   text-shadow: 0 0 .25em rgba(255, 211, 107, .55), 0 0 .04em rgba(255, 236, 190, .9);
-  -webkit-mask-image: radial-gradient(circle calc(var(--lr) * 1.05) at var(--lx, -999px) var(--ly, -999px), #000 0, rgba(0,0,0,.85) 35%, transparent 100%);
-          mask-image: radial-gradient(circle calc(var(--lr) * 1.05) at var(--lx, -999px) var(--ly, -999px), #000 0, rgba(0,0,0,.85) 35%, transparent 100%);
 }
 
 .hero-lead { font-size: var(--fs-lg); color: var(--text); margin-bottom: var(--s6); max-width: 36ch; }
@@ -218,17 +229,31 @@ a:hover { text-decoration-thickness: 2px; }
    Dar ekranda telefon başlığın altında kalır, ışık ona ulaşmaz; orada gölge yok. */
 .phone-shade { display: none; }
 @media (min-width: 900px) {
-.js .phone-shade {
-  display: block; position: absolute; inset: 0;
-  background: rgba(6, 10, 20, .7); animation: dawn-shade 3.6s ease-in .4s both;
-  -webkit-mask-image: radial-gradient(circle calc(var(--lr) * 1.4) at var(--lx, -999px) var(--ly, -999px), transparent 0, rgba(0,0,0,.4) 50%, #000 100%);
-          mask-image: radial-gradient(circle calc(var(--lr) * 1.4) at var(--lx, -999px) var(--ly, -999px), transparent 0, rgba(0,0,0,.4) 50%, #000 100%);
-}
+  .js .phone-shade { display: block; position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
+  /* ortası açık büyük bir karartma; ateş böceğiyle birlikte kayar (yalnızca transform) */
+  .shade-hole {
+    position: absolute; left: 0; top: 0; width: var(--sw, 0); height: var(--sh, 0);
+    background: radial-gradient(circle var(--Rp, 300px) at 50% 50%, transparent 0, rgba(6, 10, 20, .28) 50%, rgba(6, 10, 20, .7) 100%);
+    will-change: transform;
+  }
+  .phone-shade::after {
+    content: ""; position: absolute; inset: 0; opacity: 0;
+    background: rgba(6, 10, 20, .8); animation: dawn-shade 3.6s ease-in .4s both;
+  }
 }
 
 /* ateş böceği: konumu JS'ten gelir (transform) */
-.firefly { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
-.firefly > * { position: absolute; left: 0; top: 0; border-radius: 50%; will-change: transform; }
+/* katmanlar: gece ızgarası < ateş böceğinin ışık halesi < alt kenar geçişi < içerik < ateş böceğinin kendisi */
+.firefly-glow { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+/* girişin alt kenarı: ızgara ve hale aşağıdaki bölüme sert bir çizgiyle değil, gece rengine yumuşakça karışarak biter.
+   Maske yerine üstte duran bir geçiş katmanı: hareket eden ışığın altında her karede yeniden hesaplanmaz. */
+.hero-fade {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 240px; z-index: 1; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(6, 10, 20, 0), rgba(6, 10, 20, .75) 60%, var(--night));
+}
+.hero-inner { position: relative; z-index: 2; }
+.firefly { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+.firefly > *, .firefly-glow > * { position: absolute; left: 0; top: 0; border-radius: 50%; will-change: transform; }
 .fly {
   width: 10px; height: 10px; margin: -5px;
   background: var(--light-hot);
@@ -238,13 +263,12 @@ a:hover { text-decoration-thickness: 2px; }
 .trail { width: 4px; height: 4px; margin: -2px; background: var(--light); opacity: 0; }
 .firefly-light {
   width: 1100px; height: 1100px; margin: -550px;
-  background: radial-gradient(closest-side, rgba(255, 200, 90, .2), rgba(255, 190, 80, .07) 35%, transparent);
-  mix-blend-mode: screen;
+  background: radial-gradient(closest-side, rgba(255, 200, 90, .17), rgba(255, 190, 80, .06) 35%, transparent);
 }
-.firefly { opacity: 0; transition: opacity .6s ease; }
-.firefly.is-on { opacity: 1; }
-html:not(.js) .firefly { display: none; }
-@keyframes dawn-shade { from { background-color: rgba(6, 10, 20, .92); } }
+.firefly, .firefly-glow { opacity: 0; transition: opacity .6s ease; }
+.firefly.is-on, .firefly-glow.is-on { opacity: 1; }
+html:not(.js) .firefly, html:not(.js) .firefly-glow { display: none; }
+@keyframes dawn-shade { from { opacity: 1; } }
 @keyframes flicker {
   0%, 100% { opacity: 1; }
   45% { opacity: .78; }
